@@ -1,0 +1,348 @@
+{
+  "doctype": "DocType",
+  "name": "Twilio Hub Call Log",
+  "module": "Twilio Call Hub",
+  "issingle": 0,
+  "istable": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "field_order": [
+    "request_key",
+    "fingerprint",
+    "user",
+    "reference_doctype",
+    "reference_name",
+    "phone_field",
+    "destination",
+    "masked_number",
+    "country",
+    "caller_id",
+    "mirror",
+    "retry_of",
+    "intent_digest",
+    "expires_at",
+    "consumed_at",
+    "browser_sid",
+    "customer_sid",
+    "sequence",
+    "status",
+    "provider_status",
+    "start_time",
+    "answer_time",
+    "end_time",
+    "duration",
+    "error_code",
+    "error_message",
+    "sync_status",
+    "attempts",
+    "next_retry",
+    "last_sync",
+    "disposition",
+    "notes",
+    "follow_up_datetime",
+    "disposition_at",
+    "outcome_digest",
+    "end_requested",
+    "callback_diagnostics",
+    "recording_status",
+    "recording_sid",
+    "recording_duration",
+    "ai_requested",
+    "recording_error"
+  ],
+  "fields": [
+    {
+      "fieldname": "request_key",
+      "fieldtype": "Data",
+      "label": "Request Key",
+      "unique": 1,
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "fingerprint",
+      "fieldtype": "Data",
+      "label": "Fingerprint",
+      "read_only": 1,
+      "hidden": 1,
+      "print_hide": 1
+    },
+    {
+      "fieldname": "user",
+      "fieldtype": "Link",
+      "label": "User",
+      "options": "User",
+      "read_only": 1,
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "reference_doctype",
+      "fieldtype": "Link",
+      "label": "Reference Doctype",
+      "options": "DocType",
+      "read_only": 1
+    },
+    {
+      "fieldname": "reference_name",
+      "fieldtype": "Dynamic Link",
+      "label": "Reference Name",
+      "options": "reference_doctype",
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "phone_field",
+      "fieldtype": "Data",
+      "label": "Phone Field",
+      "read_only": 1
+    },
+    {
+      "fieldname": "destination",
+      "fieldtype": "Data",
+      "label": "Destination",
+      "read_only": 1,
+      "hidden": 1,
+      "print_hide": 1
+    },
+    {
+      "fieldname": "masked_number",
+      "fieldtype": "Data",
+      "label": "Masked Number",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "country",
+      "fieldtype": "Data",
+      "label": "Country",
+      "read_only": 1
+    },
+    {
+      "fieldname": "caller_id",
+      "fieldtype": "Data",
+      "label": "Caller ID",
+      "read_only": 1
+    },
+    {
+      "fieldname": "mirror",
+      "fieldtype": "Link",
+      "label": "Mirror",
+      "options": "Vobiz Call Log",
+      "unique": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "retry_of",
+      "fieldtype": "Link",
+      "label": "Retry Of",
+      "options": "Twilio Hub Call Log",
+      "read_only": 1
+    },
+    {
+      "fieldname": "intent_digest",
+      "fieldtype": "Data",
+      "label": "Intent Digest",
+      "read_only": 1,
+      "hidden": 1,
+      "print_hide": 1
+    },
+    {
+      "fieldname": "expires_at",
+      "fieldtype": "Datetime",
+      "label": "Expires At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "consumed_at",
+      "fieldtype": "Datetime",
+      "label": "Consumed At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "browser_sid",
+      "fieldtype": "Data",
+      "label": "Browser SID",
+      "unique": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "customer_sid",
+      "fieldtype": "Data",
+      "label": "Customer SID",
+      "unique": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "sequence",
+      "fieldtype": "Int",
+      "label": "Sequence",
+      "default": "-1",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Data",
+      "label": "Status",
+      "default": "Initiated",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "provider_status",
+      "fieldtype": "Data",
+      "label": "Provider Status",
+      "read_only": 1
+    },
+    {
+      "fieldname": "start_time",
+      "fieldtype": "Datetime",
+      "label": "Start Time",
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "answer_time",
+      "fieldtype": "Datetime",
+      "label": "Answer Time",
+      "read_only": 1
+    },
+    {
+      "fieldname": "end_time",
+      "fieldtype": "Datetime",
+      "label": "End Time",
+      "read_only": 1
+    },
+    {
+      "fieldname": "duration",
+      "fieldtype": "Int",
+      "label": "Duration",
+      "read_only": 1
+    },
+    {
+      "fieldname": "error_code",
+      "fieldtype": "Data",
+      "label": "Error Code",
+      "read_only": 1
+    },
+    {
+      "fieldname": "error_message",
+      "fieldtype": "Small Text",
+      "label": "Error Message",
+      "read_only": 1
+    },
+    {
+      "fieldname": "sync_status",
+      "fieldtype": "Data",
+      "label": "Sync Status",
+      "default": "Pending",
+      "read_only": 1,
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "attempts",
+      "fieldtype": "Int",
+      "label": "Attempts",
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "next_retry",
+      "fieldtype": "Datetime",
+      "label": "Next Retry",
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "last_sync",
+      "fieldtype": "Datetime",
+      "label": "Last Sync",
+      "read_only": 1
+    },
+    {
+      "fieldname": "disposition",
+      "fieldtype": "Data",
+      "label": "Disposition",
+      "read_only": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes",
+      "read_only": 1
+    },
+    {
+      "fieldname": "follow_up_datetime",
+      "fieldtype": "Datetime",
+      "label": "Follow Up Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "disposition_at",
+      "fieldtype": "Datetime",
+      "label": "Disposition At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "outcome_digest",
+      "fieldtype": "Data",
+      "label": "Outcome Digest",
+      "read_only": 1,
+      "hidden": 1,
+      "print_hide": 1
+    },
+    {
+      "fieldname": "end_requested",
+      "fieldtype": "Check",
+      "label": "End Requested",
+      "read_only": 1
+    },
+    {
+      "fieldname": "callback_diagnostics",
+      "label": "Last Sanitized Callback",
+      "fieldtype": "Small Text",
+      "read_only": 1,
+      "print_hide": 1
+    },
+    {
+      "fieldname": "recording_status",
+      "label": "Recording Status",
+      "fieldtype": "Select",
+      "read_only": 1,
+      "options": "Not Started\nStarting\nStarted\nProcessing\nCompleted\nFailed",
+      "default": "Not Started"
+    },
+    {
+      "fieldname": "recording_sid",
+      "label": "Twilio Recording SID",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "recording_duration",
+      "label": "Recording Duration (Seconds)",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "ai_requested",
+      "label": "AI Requested at Dial Time",
+      "fieldtype": "Check",
+      "read_only": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "recording_error",
+      "fieldtype": "Data",
+      "label": "Recording Error",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    }
+  ]
+}

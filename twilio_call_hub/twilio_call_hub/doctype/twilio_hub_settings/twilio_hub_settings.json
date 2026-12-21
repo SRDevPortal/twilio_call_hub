@@ -1,0 +1,239 @@
+{
+  "doctype": "DocType",
+  "name": "Twilio Hub Settings",
+  "module": "Twilio Call Hub",
+  "issingle": 1,
+  "istable": 0,
+  "engine": "InnoDB",
+  "field_order": [
+    "enabled",
+    "enable_vobiz_console",
+    "credentials",
+    "account_sid",
+    "auth_token",
+    "api_key_sid",
+    "api_key_secret",
+    "twiml_application_sid",
+    "webhook_base_url",
+    "routes",
+    "caller_ids",
+    "default_caller_id",
+    "default_country_code",
+    "allowed_countries",
+    "default_call_flow",
+    "agent_ring_timeout",
+    "max_call_duration",
+    "http_timeout",
+    "india_test_section",
+    "enable_test_mode",
+    "test_agent",
+    "test_destination_number",
+    "safety",
+    "max_call_attempts_per_reference_per_day",
+    "max_calls_per_user_per_day",
+    "enable_cdr_sync",
+    "cdr_sync_lookback_days",
+    "store_raw_payloads",
+    "media_section",
+    "enable_call_recording",
+    "enable_ai_processing"
+  ],
+  "fields": [
+    {
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enable Twilio Calling",
+      "in_list_view": 1,
+      "description": "Master switch for new Twilio calls. Turning it off keeps active call controls and history available."
+    },
+    {
+      "fieldname": "enable_vobiz_console",
+      "fieldtype": "Check",
+      "label": "Allow Twilio Calls in Vobiz Agent Console",
+      "description": "Requires Enable Twilio Calling and permission on the agent?s Vobiz User Mapping."
+    },
+    {
+      "fieldname": "credentials",
+      "fieldtype": "Section Break",
+      "label": "Credentials"
+    },
+    {
+      "fieldname": "account_sid",
+      "fieldtype": "Data",
+      "label": "Account SID"
+    },
+    {
+      "fieldname": "auth_token",
+      "fieldtype": "Password",
+      "label": "Auth Token"
+    },
+    {
+      "fieldname": "api_key_sid",
+      "fieldtype": "Data",
+      "label": "API Key SID"
+    },
+    {
+      "fieldname": "api_key_secret",
+      "fieldtype": "Password",
+      "label": "API Key Secret"
+    },
+    {
+      "fieldname": "twiml_application_sid",
+      "fieldtype": "Data",
+      "label": "TwiML Application SID"
+    },
+    {
+      "fieldname": "webhook_base_url",
+      "fieldtype": "Data",
+      "label": "Webhook Base URL"
+    },
+    {
+      "fieldname": "routes",
+      "fieldtype": "Section Break",
+      "label": "Routes"
+    },
+    {
+      "fieldname": "caller_ids",
+      "fieldtype": "Small Text",
+      "label": "Approved Caller IDs"
+    },
+    {
+      "fieldname": "default_caller_id",
+      "fieldtype": "Data",
+      "label": "Default Caller ID"
+    },
+    {
+      "fieldname": "default_country_code",
+      "fieldtype": "Data",
+      "label": "Default Country Code",
+      "default": "+91",
+      "read_only": 1
+    },
+    {
+      "fieldname": "allowed_countries",
+      "fieldtype": "Small Text",
+      "label": "Allowed International Destinations",
+      "description": "Enter two-letter country codes separated by commas. India is reserved for the single-number test below."
+    },
+    {
+      "fieldname": "default_call_flow",
+      "fieldtype": "Data",
+      "label": "Default Call Flow",
+      "default": "Agent First",
+      "read_only": 1
+    },
+    {
+      "fieldname": "agent_ring_timeout",
+      "fieldtype": "Int",
+      "label": "Customer Ring Timeout (seconds)",
+      "default": "30"
+    },
+    {
+      "fieldname": "max_call_duration",
+      "fieldtype": "Int",
+      "label": "Maximum Call Duration (seconds)",
+      "default": "3600"
+    },
+    {
+      "fieldname": "http_timeout",
+      "fieldtype": "Int",
+      "label": "Twilio API Timeout (seconds)",
+      "default": "20"
+    },
+    {
+      "fieldname": "india_test_section",
+      "fieldtype": "Section Break",
+      "label": "India Test Call"
+    },
+    {
+      "fieldname": "enable_test_mode",
+      "fieldtype": "Check",
+      "default": "0",
+      "label": "Allow One Indian Test Number",
+      "description": "Only the selected agent can call this number through Twilio. Calls are real and may incur charges. Turn off after testing. International calls are unchanged."
+    },
+    {
+      "fieldname": "test_agent",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Agent Allowed to Call the Test Number",
+      "description": "Choose a user with Twilio calling enabled on their Vobiz User Mapping.",
+      "depends_on": "eval:doc.enable_test_mode",
+      "mandatory_depends_on": "eval:doc.enable_test_mode"
+    },
+    {
+      "fieldname": "test_destination_number",
+      "fieldtype": "Data",
+      "label": "Indian Test Number (+91)",
+      "description": "Enter one consenting recipient?s number with +91. Select this same saved number in the agent console.",
+      "print_hide": 1,
+      "depends_on": "eval:doc.enable_test_mode",
+      "mandatory_depends_on": "eval:doc.enable_test_mode"
+    },
+    {
+      "fieldname": "safety",
+      "fieldtype": "Section Break",
+      "label": "Safety"
+    },
+    {
+      "fieldname": "max_call_attempts_per_reference_per_day",
+      "fieldtype": "Int",
+      "label": "Max Call Attempts Per Reference Per Day",
+      "default": "0",
+      "description": "Zero disables this daily limit."
+    },
+    {
+      "fieldname": "max_calls_per_user_per_day",
+      "fieldtype": "Int",
+      "label": "Max Calls Per User Per Day",
+      "default": "0",
+      "description": "Zero disables this daily limit."
+    },
+    {
+      "fieldname": "enable_cdr_sync",
+      "fieldtype": "Check",
+      "label": "Enable CDR Sync",
+      "default": "1"
+    },
+    {
+      "fieldname": "cdr_sync_lookback_days",
+      "fieldtype": "Int",
+      "label": "CDR Sync Lookback Days",
+      "default": "7"
+    },
+    {
+      "fieldname": "store_raw_payloads",
+      "fieldtype": "Check",
+      "label": "Keep Sanitized Callback Diagnostics"
+    },
+    {
+      "fieldname": "media_section",
+      "label": "Call Recording and AI",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "enable_call_recording",
+      "label": "Enable Twilio Call Recording and Playback",
+      "fieldtype": "Check",
+      "default": "0",
+      "description": "Record new calls from answer. Turn off to block playback and new recordings. Existing recordings remain at Twilio. Obtain consent before enabling."
+    },
+    {
+      "fieldname": "enable_ai_processing",
+      "label": "Enable Twilio Transcription and AI Scoring",
+      "fieldtype": "Check",
+      "default": "0",
+      "read_only_depends_on": "eval:!doc.enable_call_recording",
+      "description": "Requires recording. Send new recorded audio and transcripts to OpenAI using Vobiz AI Settings. Saves transcript, summary and score on the linked Vobiz Call Log. Leaves manual dispositions unchanged."
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    }
+  ]
+}
