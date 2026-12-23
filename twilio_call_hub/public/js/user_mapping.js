@@ -21,6 +21,22 @@
       frm.toggle_display("browser_softphone_section", true);
   }
 
+  async function providerChanged(frm) {
+    const doc = frm.doc;
+    // The default Mobile Bridge device can hide a checked softphone field.
+    // Only adjust the unsaved draft. Never clear existing Vobiz credentials.
+    if (frm.is_new()) {
+      if (doc.external_calls_only && doc.browser_softphone_enabled) {
+        frm.hubSoftphoneDraft = doc;
+        await frm.set_value("browser_softphone_enabled", 0);
+      } else if (!doc.external_calls_only && frm.hubSoftphoneDraft === doc) {
+        frm.hubSoftphoneDraft = null;
+        await frm.set_value("browser_softphone_enabled", 1);
+      }
+    }
+    nativeFields(frm);
+  }
+
   function render(frm) {
     const control = frm.fields_dict[field];
     if (!control) return;
@@ -136,7 +152,11 @@
       nativeFields(frm);
       return load(frm);
     },
-    external_calls_only: nativeFields,
+    external_calls_only: providerChanged,
+    validate(frm) {
+      if (frm.is_new() && frm.doc.external_calls_only)
+        return providerChanged(frm);
+    },
     custom_allow_twilio: load,
     custom_twilio_caller_id: render,
   });

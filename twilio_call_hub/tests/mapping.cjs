@@ -68,6 +68,12 @@ const path = require("node:path");
           }
           if (prop === "read_only") select.prop("disabled", !!val);
         },
+        is_new() {
+          return !!this.doc.__islocal;
+        },
+        async set_value(field, value) {
+          this.doc[field] = value;
+        },
         add_custom_button() {},
       };
       select.on("change", () => {
@@ -130,7 +136,7 @@ const path = require("node:path");
     assert.match(await summary.innerText(), /14155552673/);
     await page.evaluate(() => {
       frm.doc.external_calls_only = 0;
-      events.external_calls_only(frm);
+      return events.external_calls_only(frm);
     });
     assert(
       await page.evaluate(
@@ -147,6 +153,37 @@ const path = require("node:path");
       await page.evaluate(() => frm.doc.custom_twilio_caller_id),
       ""
     );
+    const states = await page.evaluate(async () => {
+      const doc = frm.doc;
+      Object.assign(doc, {
+        __islocal: 1,
+        browser_softphone_enabled: 1,
+        external_calls_only: 1,
+      });
+      await events.external_calls_only(frm);
+      const off = doc.browser_softphone_enabled;
+      doc.external_calls_only = 0;
+      await events.external_calls_only(frm);
+      const restored = doc.browser_softphone_enabled;
+      doc.external_calls_only = 1;
+      await events.validate(frm);
+      const beforeSave = doc.browser_softphone_enabled;
+      Object.assign(doc, {
+        __islocal: 0,
+        browser_softphone_enabled: 1,
+        agent_mobile: "saved",
+      });
+      await events.external_calls_only(frm);
+      return [
+        off,
+        restored,
+        beforeSave,
+        doc.browser_softphone_enabled,
+        doc.agent_mobile,
+        visible.browser_softphone_section,
+      ];
+    });
+    assert.deepEqual(states, [0, 1, 0, 1, "saved", true]);
     await page.evaluate(async () => {
       admin = false;
       await events.refresh(frm);
